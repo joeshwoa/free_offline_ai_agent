@@ -1,0 +1,225 @@
+{
+  "name": "freeagent",
+  "displayName": "FreeAgent",
+  "description": "Local AI Coding Agent using Ollama",
+  "version": "0.0.1",
+  "publisher": "freeagent",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onCommand:freeAgent.acceptAllEdits",
+    "onCommand:freeAgent.acceptEdit",
+    "onCommand:freeAgent.clearGlobalMemory",
+    "onCommand:freeAgent.clearWorkspaceMemory",
+    "onCommand:freeAgent.continueAgent",
+    "onCommand:freeAgent.open",
+    "onCommand:freeAgent.pullModel",
+    "onCommand:freeAgent.rejectAllEdits",
+    "onCommand:freeAgent.rejectEdit",
+    "onCommand:freeAgent.removeModel",
+    "onCommand:freeAgent.revertLastEdit",
+    "onCommand:freeAgent.runtime.checkUpdates",
+    "onCommand:freeAgent.runtime.restart",
+    "onCommand:freeAgent.runtime.showLogs",
+    "onCommand:freeAgent.runtime.stop",
+    "onCommand:freeAgent.selectModel",
+    "onCommand:freeAgent.showEditHistory",
+    "onCommand:freeAgent.updateModel",
+    "onView:freeAgentView"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "freeAgent-sidebar",
+          "title": "FreeAgent",
+          "icon": "$(robot)"
+        }
+      ]
+    },
+    "views": {
+      "freeAgent-sidebar": [
+        {
+          "type": "webview",
+          "id": "freeAgentView",
+          "name": "FreeAgent Chat"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "freeAgent.open",
+        "title": "FreeAgent: Open Chat"
+      },
+      {
+        "command": "freeAgent.selectModel",
+        "title": "FreeAgent: Select Model"
+      },
+      {
+        "command": "freeAgent.pullModel",
+        "title": "FreeAgent: Pull Model"
+      },
+      {
+        "command": "freeAgent.updateModel",
+        "title": "FreeAgent: Update Model"
+      },
+      {
+        "command": "freeAgent.removeModel",
+        "title": "FreeAgent: Remove Model"
+      },
+      {
+        "command": "freeAgent.clearGlobalMemory",
+        "title": "FreeAgent: Clear Global Memory"
+      },
+      {
+        "command": "freeAgent.clearWorkspaceMemory",
+        "title": "FreeAgent: Clear Workspace Memory"
+      },
+      {
+        "command": "freeAgent.showEditHistory",
+        "title": "FreeAgent: Show Edit History"
+      },
+      {
+        "command": "freeAgent.revertLastEdit",
+        "title": "FreeAgent: Revert Last Edit"
+      },
+      {
+        "command": "freeAgent.runtime.restart",
+        "title": "FreeAgent: Runtime Restart"
+      },
+      {
+        "command": "freeAgent.runtime.stop",
+        "title": "FreeAgent: Runtime Stop"
+      },
+      {
+        "command": "freeAgent.runtime.checkUpdates",
+        "title": "FreeAgent: Runtime Check Updates"
+      },
+      {
+        "command": "freeAgent.runtime.showLogs",
+        "title": "FreeAgent: Runtime Show Logs"
+      },
+      {
+        "command": "freeAgent.acceptEdit",
+        "title": "FreeAgent: Accept Edit"
+      },
+      {
+        "command": "freeAgent.rejectEdit",
+        "title": "FreeAgent: Reject Edit"
+      },
+      {
+        "command": "freeAgent.acceptAllEdits",
+        "title": "FreeAgent: Accept All Edits"
+      },
+      {
+        "command": "freeAgent.rejectAllEdits",
+        "title": "FreeAgent: Reject All Edits"
+      },
+      {
+        "command": "freeAgent.continueAgent",
+        "title": "FreeAgent: Continue Agent"
+      }
+    ],
+    "configuration": {
+      "title": "FreeAgent",
+      "properties": {
+        "freeAgent.model": {
+          "type": "string",
+          "default": "",
+          "description": "Ollama model name to use"
+        },
+        "freeAgent.autoRunCommands": {
+          "type": "boolean",
+          "default": false,
+          "description": "If true, allows the agent to run shell commands without explicit approval."
+        },
+        "freeAgent.confirmDeletes": {
+          "type": "boolean",
+          "default": true,
+          "description": "If true, destructive file actions (delete) require confirmation."
+        },
+        "freeAgent.showAllModels": {
+          "type": "boolean",
+          "default": false,
+          "description": "If true, shows all installed models in the picker instead of just recommended ones."
+        },
+        "freeAgent.maxAgentSteps": {
+          "type": "number",
+          "default": 30,
+          "description": "Maximum number of steps the agent can take per request."
+        },
+        "freeAgent.temperature": {
+          "type": "number",
+          "default": 0.2,
+          "description": "Temperature for the model (lower is more deterministic)."
+        },
+        "freeAgent.autoStartOllama": {
+          "type": "boolean",
+          "default": true,
+          "description": "Try to automatically start Ollama when needed (best effort)."
+        },
+        "freeAgent.modelsDir": {
+          "type": "string",
+          "default": "",
+          "description": "Directory for Ollama models (sets OLLAMA_MODELS when starting the bundled/runtime server)."
+        },
+        "freeAgent.editApplyMode": {
+          "type": "string",
+          "default": "review",
+          "enum": [
+            "review",
+            "auto"
+          ],
+          "enumDescriptions": [
+            "Review mode: Edits are applied immediately but staged for 'Reject' (revert) or 'Accept'.",
+            "Auto mode: Edits are applied immediately and considered accepted."
+          ],
+          "description": "How FreeAgent applies file edits."
+        },
+        "freeAgent.interactionMode": {
+          "type": "string",
+          "default": "code",
+          "enum": [
+            "code",
+            "ask"
+          ],
+          "enumDescriptions": [
+            "Code mode: Full access to file modification tools.",
+            "Ask mode: Read-only access (search, read files) - no edits allowed."
+          ],
+          "description": "Interaction mode for the agent."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --minify",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "^0.5.7",
+    "@types/node": "^18.x",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.x",
+    "@typescript-eslint/parser": "^6.x",
+    "esbuild": "^0.19.x",
+    "eslint": "^8.x",
+    "typescript": "^5.x"
+  },
+  "dependencies": {
+    "@vscode/codicons": "^0.0.44",
+    "@vscode/webview-ui-toolkit": "^1.4.0",
+    "adm-zip": "^0.5.16",
+    "diff": "^8.0.2",
+    "tar": "^7.5.2"
+  }
+}
